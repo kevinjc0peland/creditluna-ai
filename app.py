@@ -101,6 +101,11 @@ def _llm_reply(message, api_key):
     return data["choices"][0]["message"]["content"].strip()
 
 
+@app.get("/mail.html")
+def member_mail():
+    return send_from_directory(app.root_path, "mail.html")
+
+
 @app.get("/")
 def home():
     return render_template("index.html", available_downloads=_published_downloads())
