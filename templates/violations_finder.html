@@ -44,9 +44,21 @@
     body { background: #fff; }
     .f-card { border: 1px solid #ccc; page-break-inside: avoid; }
   }
+.nav-tools{display:inline-flex;flex-direction:column;gap:5px}.nav-tools>a+ a{font-size:12px}
+.finder{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--flav:#c9b7f3;--fnavy:#17223b;--fcream:#f7f4ee}
+.finder h1,.finder h2{font-family:inherit}.f-kicker,.f-step,.f-card h3,.f-tier,.f-next b{text-transform:none;letter-spacing:normal}
+.letter-input label{display:block;font-weight:700;margin-top:16px}.letter-input textarea,.letter-input select{box-sizing:border-box;width:100%;font:inherit;color:#17223b;background:#f7f4ee;border:1px solid #c9b7f3;border-radius:6px;padding:12px}.letter-input input{max-width:100%;margin-top:10px}.letter-input p{line-height:1.7}.print-stamp{display:none}
+@media print{
+@page{margin:20mm 13mm}
+html,body,.blog-main,.finder{overflow:visible!important;max-width:none!important;width:auto!important}
+#finderForm,#cleanCopy,.letter-input,.f-actions,#letterResults>button{display:none!important}
+.print-stamp{display:block!important;position:fixed;top:42%;left:4%;width:92%;box-sizing:border-box;transform:rotate(-24deg);z-index:2147483647;text-align:center;color:#bd1111!important;border:5px solid #bd1111;font:900 30pt/1.25 Inter,Arial,sans-serif;padding:14px 8px;opacity:.72;pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.f-flag{break-inside:avoid}.f-card{break-inside:auto!important;page-break-inside:auto!important}
+}
 </style>
 {% endblock %}
 {% block content %}
+<div class="print-stamp" aria-hidden="true">FOR EDUCATIONAL PURPOSES ONLY<br>NOT LEGAL ADVICE</div>
 <div class="finder">
   <a class="blog-back" href="/blog">← All guides</a>
   <p class="f-kicker">Free tool</p>
@@ -54,6 +66,46 @@
   <p class="f-lede">Answer what you can see in your letters, your call log and your credit reports. You get the federal rule behind each possible issue, sorted by how strong it is, with the next step for each one.</p>
   <p class="article-notice">Educational information, not legal advice. This flags issues worth a closer look — it does not decide that a law was broken. Nothing you enter is sent or stored: it runs entirely in your browser.</p>
 
+  <section class="f-card letter-input" id="letterLane" aria-labelledby="letterHeading">
+<h2 id="letterHeading">Understand a collection letter</h2>
+<p>New to this? A third-party collector is a company collecting a debt for someone else, or a debt buyer. Start here with its letter, or use the guided questions below. This is a pattern scan, not an attorney or a complete legal review.</p>
+<p>Everything runs in this browser. Letter text and files are never sent or stored. The PDF reader downloads code from a public library host, not your letter. Clear this page when finished, especially on a shared device.</p>
+<p>A scan gives the tool a cleaner copy to read than a quick photo. <a href="#cleanCopy">Here is how to make one in about a minute</a>. No experience needed.</p>
+<label for="letterText">Paste the letter text</label>
+<textarea id="letterText" rows="10" maxlength="150000" autocomplete="off" spellcheck="false" placeholder="Include every page and the back of the letter if possible"></textarea>
+<label for="letterFile">Or choose a PDF, text file or photo</label>
+<input id="letterFile" type="file" accept=".pdf,.txt,text/plain,application/pdf,image/jpeg,image/png,image/webp" aria-describedby="letterStatus">
+<p id="letterStatus" role="status" aria-live="polite">Files stay on this device. Up to 10 MB and 30 PDF pages.</p>
+<img id="letterPhoto" hidden alt="Your selected collection letter" style="max-width:100%;max-height:500px;object-fit:contain">
+<p class="f-note">Photos and scanned PDFs need your help. Photo OCR is not included. Read the preview and paste or type the key lines above. Missing wording may simply be on another page or not extracted correctly.</p>
+<label for="letterInitial">Is this the first communication from this collector?</label>
+<select id="letterInitial"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select>
+<label for="letterDispute">Did you dispute in writing within the thirty-day validation window, and is collection continuing before verification was mailed?</label>
+<select id="letterDispute"><option value="unknown">Not sure</option><option value="yes">Yes, my records show this</option><option value="no">No</option></select>
+<button type="button" class="f-go" id="analyzeLetter">Analyze the letter</button>
+<button type="button" class="f-reset" id="clearLetter">Clear letter and results</button>
+<p><a href="#finderForm">Use the guided questionnaire instead</a></p>
+</section>
+<section class="f-card scan-guide" id="cleanCopy" aria-labelledby="scanHeading">
+<h2 id="scanHeading">Get a clean copy</h2>
+<p>Everybody starts somewhere. Take your time. A scan straightens the page and makes the words easier to see. Put the letter flat in good light. Include every page and the back if it has writing.</p>
+<h3>Apple iPhone</h3>
+<ol><li>Open Notes and start a new note. Tap the attachment button, which looks like a paper clip, then Scan Documents.</li><li>Hold the phone over the page. It can scan automatically. If needed, tap the round shutter button, adjust the corners and tap Keep Scan. Add the other pages, then tap Done.</li><li>Want a PDF you can find easily? In Files, tap More, the three dots, then Scan Documents. Scan the pages, tap Done, choose a folder and tap Save. Return here and choose that PDF.</li></ol>
+<h3>Android</h3>
+<ol><li>Open Google Drive. In the current app, tap the camera button at the bottom right.</li><li>Point the camera at the page and capture it. Adjust the edges if needed. Tap Add to include another page, then Done.</li><li>Give it a name you will remember. Choose .pdf and tap Save. Return here and choose that PDF from your files.</li></ol>
+<h3>No smartphone, or want a better copy?</h3>
+<ol><li>Call your public library or a nearby UPS Store and ask if they can scan a letter to PDF. Many locations can help. Ask about the cost first. Library scanning may be free, while stores usually charge a fee.</li><li>Bring every page. It is okay to say you have never done this before and ask staff for help saving a PDF. Ask how to remove any copy left on a shared computer.</li></ol>
+<p>A scan can still be a picture inside a PDF. If the tool finds no text, nothing is wrong with you or your letter. Paste or type the important lines instead. CreditLuna has no photo OCR.</p>
+<p>The scanner apps are separate from CreditLuna. Google Drive saves to your Google account, and Notes or Files may sync depending on your settings. Choose a local folder in Files when available if you prefer. CreditLuna itself does not upload or store your letter.</p>
+<p class="f-note">Steps checked against <a href="https://support.apple.com/en-us/108963" target="_blank" rel="noopener noreferrer">Apple scanning help</a> and <a href="https://support.google.com/drive/answer/3145835?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer">Google Drive scanning help</a> on December 4, 2026. Buttons can look different on older phones. <a href="https://www.theupsstore.com/store-services/computer-access" target="_blank" rel="noopener noreferrer">UPS Store scanning services</a> vary by location.</p>
+</section>
+<section id="letterResults" hidden aria-labelledby="letterResultHeading">
+<div class="f-card"><h2 id="letterResultHeading">Possible issues in your letter</h2>
+<p>Educational only. Not legal advice. A flag warrants a closer look, never a conclusion or a promise. Consult a licensed attorney. A court or regulator decides from the documents. Nothing entered is sent or stored.</p>
+<p>Tier 1 strongest signals with supporting facts. Tier 2 likely with records. Tier 3 context matters. A keyword cannot establish a violation, and no flags does not mean a letter is lawful.</p>
+<div id="letterFlags"></div></div>
+<button type="button" class="f-go" onclick="window.print()">Save results as PDF</button>
+</section>
   <form id="finderForm" onsubmit="return false">
     <section class="f-card">
       <div class="f-step">Step 1 · The setup</div>
@@ -489,4 +541,84 @@ fillStates();
 renderQuestions();
 solCheck();
 </script>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+let photoURL = null, readVersion = 0;
+function clearOutput(){ $('letterResults').hidden = true; $('letterFlags').replaceChildren(); }
+function revokePhoto(){ if(photoURL) URL.revokeObjectURL(photoURL); photoURL=null; $('letterPhoto').removeAttribute('src'); $('letterPhoto').hidden=true; }
+$('letterText').addEventListener('input', clearOutput);
+['letterInitial','letterDispute'].forEach(id => $(id).addEventListener('change',clearOutput));
+$('clearLetter').onclick = () => { readVersion++; $('analyzeLetter').disabled=false; revokePhoto(); $('letterText').value=''; $('letterFile').value=''; $('letterInitial').value='unknown'; $('letterDispute').value='unknown'; clearOutput(); $('letterStatus').textContent='Letter, photo and results cleared from this page.'; };
+window.addEventListener('pagehide',()=>{ $('clearLetter').click(); });
+$('letterFile').onchange = async () => {
+ const version=++readVersion, file=$('letterFile').files[0]; clearOutput(); revokePhoto(); $('letterText').value='';
+ if(!file) return;
+ if(file.size>10*1024*1024){ $('letterStatus').textContent='Choose a file smaller than 10 MB, or paste the text.'; return; }
+ $('analyzeLetter').disabled=true;
+ $('letterStatus').textContent='Reading on this device. Nothing is uploaded.';
+ try {
+ let text='';
+ if(file.type.startsWith('image/')){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error('Unsupported photo');
+  photoURL=URL.createObjectURL(file); $('letterPhoto').src=photoURL; $('letterPhoto').hidden=false;
+  $('letterStatus').textContent='Photo preview ready. No OCR is used. Paste or type the important lines above, including any disclosures and deadlines.';
+  return;
+ }
+ if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){
+  const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+  const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true});
+  let pdf;
+  try {
+   pdf=await task.promise;
+   if(pdf.numPages>30) throw Error('Too many pages');
+   for(let n=1;n<=pdf.numPages;n++){
+    if(version!==readVersion) return;
+    const page=await pdf.getPage(n), content=await page.getTextContent();
+    text+=content.items.map(item=>item.str+(item.hasEOL?'\n':' ')).join('')+'\n';
+    if(text.length>150000) throw Error('Too much text');
+   }
+  } finally { await task.destroy(); }
+ } else if(file.type==='text/plain'||/\.txt$/i.test(file.name)) { text=await file.text(); }
+ else throw Error('Unsupported file');
+ if(version!==readVersion) return;
+ if(text.length>150000) throw Error('Too much text');
+ $('letterText').value=text;
+ $('letterStatus').textContent=text.trim().length<40 ? 'Little or no text was found. This may be a scan. Paste or type the key lines, or upload a photo for a preview.' : 'Text extracted on this device. Check it against every page of the original before analyzing.';
+ } catch(error){ if(version===readVersion) $('letterStatus').textContent='This file could not be read. It may be encrypted, scanned, too long or unsupported. Paste the text or choose a photo for a preview.'; }
+ finally { if(version===readVersion) $('analyzeLetter').disabled=false; }
+};
+function analyzeText(raw,initial,dispute){
+ const t=raw.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' '), flags=[];
+ const add=(tier,title,cite,what,next)=>flags.push({tier,title,cite,what,next});
+ const notice=[/amount.{0,40}(debt|owe)|(?:debt|balance).{0,30}\$|\$[\d,.]+/,/creditor/,/disput/,/(30|thirty)[ -]days?/,/assum.{0,40}valid/,/verif|judgment/,/writ/,/original creditor/];
+ const missing=notice.some(re=>!re.test(t));
+ if(missing) add(initial==='yes'?2:3,'Validation notice wording needs a closer look','15 U.S.C. § 1692g(a)', 'The scan did not find every expected validation signal, including the amount, creditor, thirty-day dispute period, assumption of validity, written verification rights and original-creditor information. Required wording may be on the reverse or in a separate notice within five days of the initial communication. This is not proof of an omission.', 'Check all pages and earlier mail. Save the envelope and delivery dates. Ask a licensed attorney to review the complete notice and any deadline.');
+ else add(3,'Validation language was found, not verified','15 U.S.C. § 1692g(a)', 'The letter contains validation-related terms and a thirty-day reference. A keyword match does not establish that every required right is accurately explained.', 'Compare the full notice with the statute. Do not assume a deadline runs from the letter date or that a phone call preserves every written-dispute right.');
+ const collection=/debt collector|collection agency/.test(t), attempt=/attempt.{0,25}collect.{0,25}debt/.test(t), use=/information.{0,45}(used|use).{0,35}(purpose|collect)/.test(t);
+ if(!collection||(initial!=='no'&&(!attempt||!use))) add(initial==='yes'?2:3,'Collector disclosure may need review','15 U.S.C. § 1692e(11)', 'The scan did not find all expected disclosure signals. An initial communication generally discloses the attempt to collect a debt and that information obtained will be used for that purpose. Later communications generally identify the debt collector. Formal pleadings have an exception.', 'Check the footer, reverse and any prior notice. Confirm whether this is an initial or later communication before drawing conclusions.');
+ else add(3,'Collection disclosure signals were found','15 U.S.C. § 1692e(11)', 'Some expected disclosure terms appear. This does not verify their adequacy or the rest of the letter.', 'Read the entire disclosure and keep the original for review.');
+ if(/lawsuit|sue\b|legal action|garnish|seiz|arrest|imprison|jail/.test(t)) add(3,'Legal action or garnishment language','15 U.S.C. §§ 1692e(4), 1692e(5), 1692f', 'The text mentions legal consequences. A lawful, genuinely intended lawsuit is not automatically a violation. False consequences, action that cannot legally be taken or threats not intended to be taken may warrant review. Garnishment depends on the debt, judgment, exemptions and state law.', 'Save the exact language. Verify any court papers directly with the court and consult a licensed attorney promptly. Do not ignore a real response deadline.');
+ if(/disput|verif/.test(t)&&/pay|payment|collect|demand/.test(t)) add(dispute==='yes'?1:3,'Collection and dispute language appear together','15 U.S.C. § 1692g(b)', 'A timely written dispute generally requires collection of the disputed debt to pause until verification is mailed. A letter alone cannot establish receipt, timeliness or whether verification was already mailed. A routine validation notice can contain both payment and dispute language without violating the law.', 'Compare your written dispute, delivery proof, verification and later collection dates. Tier 1 is conditional on the supporting facts entered above, not a legal finding.');
+ else if(dispute==='yes') add(1,'Reported collection before verification needs review','15 U.S.C. § 1692g(b)', 'The supporting history entered describes a timely written dispute followed by collection before verification was mailed. The scan cannot verify that history.', 'Keep the dispute, delivery proof and dated collection records. Have a licensed attorney check the timeline.');
+ if(/settle|settlement|settled|less than|partial payment|paid in full/.test(t)) add(2,'Settlement and credit reporting need comparison','15 U.S.C. § 1681s-2(a)(1), (a)(3), (b)', 'Settlement wording can matter to furnisher accuracy, but a settlement offer or an accurate settled-for-less status is not itself a violation. Actual bureau reporting and dispute records are needed. Investigation duties under subsection (b) generally follow notice from a credit bureau.', 'Keep the agreement and payment proof. Compare the balance, status and dispute notation on each report. Dispute specific inaccuracies with the bureau and keep its response.');
+ if(/idiot|deadbeat|loser|stupid|damn|hell|bastard|shame|humiliat|worthless|harass|threat|fuck|shit/.test(t)) add(3,'Harsh or abusive wording may need context','15 U.S.C. § 1692d, including § 1692d(2)', 'The scan found potentially harsh wording. Harassment, oppression, abuse or obscene language may raise concerns, but isolated words and quoted material do not settle the issue.', 'Keep the full letter and related communications. Note repeated conduct and ask a licensed attorney to review the context.');
+ return flags.sort((a,b)=>a.tier-b.tier);
+}
+$('analyzeLetter').onclick=()=>{
+ const text=$('letterText').value.trim();
+ if(text.length<40){ $('letterStatus').textContent='Paste at least 40 characters from the letter first. Include disclosures and key lines, not just a name or balance.'; $('letterText').focus(); return; }
+ const flags=analyzeText(text,$('letterInitial').value,$('letterDispute').value), host=$('letterFlags'); host.replaceChildren();
+ for(const flag of flags){
+  const card=document.createElement('article'); card.className='f-flag';
+  const badge=document.createElement('span'); badge.className='f-tier f-t'+flag.tier; badge.textContent='Tier '+flag.tier; card.append(badge);
+  for(const [tag,value,cls] of [['h3',flag.title,''],['p',flag.cite,'f-cite'],['p',flag.what,''],['p','Next step. '+flag.next,'f-next']]){ const node=document.createElement(tag);node.textContent=value;node.className=cls;card.append(node); }
+  host.append(card);
+ }
+ $('letterResults').hidden=false; $('letterStatus').textContent='Analysis ready. Review the possible issues below. Nothing was sent or stored.'; $('letterResults').scrollIntoView({behavior:'smooth'});
+};
+window.creditlunaAnalyzeLetter=analyzeText;
+</script>
+
 {% endblock %}
