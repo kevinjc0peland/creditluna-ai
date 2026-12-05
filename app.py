@@ -168,7 +168,7 @@ def blog_article(slug):
     visible_slugs = {a["slug"] for a in _visible_articles()}
     body = (BLOG_CONTENT / (article["slug"] + ".html")).read_text(encoding="utf-8")
     # When only some articles are published, keep references readable without dead links.
-    body = re.sub(r'<a href="/blog/([^"]+)(#[^"]*)?">(.*?)</a>',
+    body = re.sub(r'<a href="/blog/([^"/#]+)(#[^"]*)?">(.*?)</a>',
                   lambda match: match.group(0) if match.group(1) in visible_slugs else match.group(3),
                   body, flags=re.DOTALL)
     related = [a for a in _visible_articles() if a["slug"] != slug][:3]
