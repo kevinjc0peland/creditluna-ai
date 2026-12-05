@@ -19,7 +19,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle menu</span><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
       <a href="#how">How it works</a>
-      <a href="#tools">Free tools</a>
+      <div class="nav-tools" style="display:inline-flex;flex-direction:column;gap:4px"><a href="#tools">Free tools</a><a href="/violations-finder">Violations finder</a></div>
       <a href="#utilization">Utilization calculator</a>
       <a href="/blog">Learn</a>
       <a href="#build">Build credit</a>
@@ -43,6 +43,6 @@
   </footer>
   <script>window.creditlunaDownloads = {{ available_downloads | tojson }};</script>
   <script src="{{ url_for('static', filename='utilization-math.js') }}" defer></script>
-  <script src="{{ url_for('static', filename='app.js') + '?v=15' }}" defer></script>
+  <script src="{{ url_for('static', filename='app.js') + '?v=16' }}" defer></script>
 </body>
 </html>
